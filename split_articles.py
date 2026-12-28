@@ -39,6 +39,12 @@ articles = []
 for name, url in SOURCES.items():
     articles += split_page((DATA / name).read_text(encoding="utf-8"), url)
 
+# The ministry's page labels Article 101 as "Article 10"
+for article in articles:
+    if article["number"] == "10":
+        article["number"] = "101"
+        article["note"] = "Labelled 'Article 10' on the source page"
+
 (DATA / "articles.json").write_text(
     json.dumps(articles, ensure_ascii=False, indent=2), encoding="utf-8"
 )
