@@ -2,8 +2,11 @@ import os
 from dotenv import load_dotenv
 from openai import OpenAI
 from search import search_law
+import json
 
 load_dotenv()
+
+MODEL = "gemini-3.1-flash-lite"
 
 client = OpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
@@ -27,9 +30,27 @@ tools = [{
     },
 }]
 
-response = client.chat.completions.create(
-    model="gemini-3.5-flash",
-    messages=[{"role": "user", "content": question}],
-    tools=tools,
-)
-print(response.choices[0].message.tool_calls)
+messages = [
+    {"role": "system", "content": "Answer ONLY from articles found with search_law. Name the article. Search again with different words if needed. If you can't find it, say: I couldn't find that."},
+    {"role": "user", "content": question},
+]
+
+for step in range(5):
+    response = client.chat.completions.create(
+        model=MODEL, messages=messages, tools=tools
+    )
+    message = response.choices[0].message
+
+    if not message.tool_calls:
+        print("\nANSWER:", message.content)
+        break
+
+    messages.append(message)
+    for call in message.tool_calls:
+        args = json.loads(call.function.arguments)
+        results = search_law(args["query"])
+        print("Searched:", args["query"], "->", [a["number"] for s, a in results])
+        text = "\n\n".join(f"Article {a['number']}: {a['text']}" for s, a in results)
+        messages.append({"role": "tool", "tool_call_id": call.id, "content": text or "No articles found."})
+else:
+    print("I couldn't find that.")
