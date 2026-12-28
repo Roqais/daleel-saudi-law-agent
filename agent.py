@@ -8,22 +8,28 @@ load_dotenv()
 client = OpenAI(
     api_key=os.getenv("GEMINI_API_KEY"),
     base_url="https://generativelanguage.googleapis.com/v1beta/openai/",
+    timeout=60,
+    max_retries=0,
 )
 
-question = "How long can probation be in Saudi Arabia?"
+question = "Can I get fired from my job without notice?"
 
-context = ""
-for score, article in search_law("probation period"):
-    context += f"Article {article['number']}: {article['text']}\n\n"
-
-prompt = f"""Answer using ONLY these articles. Name the article you used.
-If the answer is not there, say "I couldn't find that".
-
-{context}
-Question: {question}"""
+tools = [{
+    "type": "function",
+    "function": {
+        "name": "search_law",
+        "description": "Search Saudi labour law articles. The articles are in ENGLISH, so always search with 2-4 English keywords. Use formal legal words, e.g. 'terminate' instead of 'fired'.",
+        "parameters": {
+            "type": "object",
+            "properties": {"query": {"type": "string"}},
+            "required": ["query"],
+        },
+    },
+}]
 
 response = client.chat.completions.create(
     model="gemini-3.5-flash",
-    messages=[{"role": "user", "content": prompt}],
+    messages=[{"role": "user", "content": question}],
+    tools=tools,
 )
-print(response.choices[0].message.content)
+print(response.choices[0].message.tool_calls)
