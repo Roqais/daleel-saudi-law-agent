@@ -20,3 +20,7 @@ Asked in English about being fired without notice, it searched in Arabic.
 The articles are in English, so nothing would have matched.
 **Fix:** the tool description now says to use English legal keywords.
 **Result:** it searched for "without notice termination".
+
+## 5. Top 3 was not enough
+For "annual leave duration", Article 109 ranked 4th.
+**Fix:** return the top 5 results, so the agent sees it.

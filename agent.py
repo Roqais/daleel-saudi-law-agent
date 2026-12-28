@@ -15,7 +15,7 @@ client = OpenAI(
     max_retries=0,
 )
 
-question = "Can I get fired from my job without notice?"
+question = input("Ask: ")
 
 tools = [{
     "type": "function",
