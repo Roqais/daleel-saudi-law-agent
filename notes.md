@@ -24,3 +24,8 @@ The articles are in English, so nothing would have matched.
 ## 5. Top 3 was not enough
 For "annual leave duration", Article 109 ranked 4th.
 **Fix:** return the top 5 results, so the agent sees it.
+
+## 6. First evaluation: 19/20
+The miss: the agent searched "final settlement payment deadline",
+but Article 88 says "settle all their entitlements".
+**Next:** add semantic search and run the same 20 questions again.

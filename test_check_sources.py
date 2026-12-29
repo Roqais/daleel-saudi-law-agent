@@ -25,3 +25,6 @@ def test_fake_article_is_blocked():
 def test_answer_without_article_is_blocked():
     result = run_check("You get 40 days.")
     assert result["messages"][0]["content"] == "I couldn't find that."
+
+def test_wrong_fact_passes():
+    assert run_check("Article 119 gives you 40 days.") == {}

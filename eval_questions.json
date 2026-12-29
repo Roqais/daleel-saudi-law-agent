@@ -1,0 +1,22 @@
+[
+  {"question": "How many days of annual leave do I get after 5 years?", "article": "109", "must_say": ["30", "thirty"]},
+  {"question": "I'm in my first year at work. How much annual leave do I get?", "article": "109", "must_say": ["21", "twenty-one"]},
+  {"question": "What is the longest a probation period can be?", "article": "53", "must_say": ["180", "one hundred and eighty"]},
+  {"question": "If I'm fired during probation, do I get end-of-service pay?", "article": "54", "must_say": ["no", "not"]},
+  {"question": "I'm paid monthly on an indefinite contract and want to quit. How much notice must I give?", "article": "75", "must_say": ["30", "thirty"]},
+  {"question": "I'm paid monthly on an indefinite contract. How much notice must my boss give me to end it?", "article": "75", "must_say": ["60", "sixty"]},
+  {"question": "How much extra do I get paid for overtime?", "article": "107", "must_say": ["50", "fifty"]},
+  {"question": "How many hours a day can I normally be made to work?", "article": "98", "must_say": ["8", "eight"]},
+  {"question": "How many hours a day do Muslims work in Ramadan?", "article": "98", "must_say": ["6", "six"]},
+  {"question": "How many hours in a row can I work without a break?", "article": "101", "must_say": ["5", "five"]},
+  {"question": "I'm getting married. How many days off do I get?", "article": "113", "must_say": ["5", "five"]},
+  {"question": "How long must I work for my employer before I can take Hajj leave?", "article": "114", "must_say": ["2", "two"]},
+  {"question": "My employer ended my contract. How fast must they pay my final salary?", "article": "88", "must_say": ["one week", "a week", "1 week", "seven days", "7 days"]},
+  {"question": "I resigned after 3 years. What share of the end-of-service award do I get?", "article": "85", "must_say": ["one-third", "one third", "1/3"]},
+  {"question": "I resigned and my boss never replied. After how many days is it accepted?", "article": "79", "must_say": ["30", "thirty"]},
+  {"question": "How do I renew my driving licence?", "article": null},
+  {"question": "How much does it cost to renew my iqama?", "article": null},
+  {"question": "How many weeks of maternity leave do I get?", "article": null},
+  {"question": "What percentage of my company's staff must be Saudi?", "article": null},
+  {"question": "What is the fine for speeding?", "article": null}
+]
