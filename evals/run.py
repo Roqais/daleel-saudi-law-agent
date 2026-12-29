@@ -3,11 +3,11 @@ import json
 import re
 import time
 
-from graph_agent import app, get_article_numbers
+from daleel.agent import app, get_article_numbers
 
 PAUSE = 8  # seconds between questions, to stay under the free tier's limit
 
-with open("eval_questions.json", encoding="utf-8") as f:
+with open("evals/questions.json", encoding="utf-8") as f:
     questions = json.load(f)
 
 

@@ -1,7 +1,7 @@
 import os
 from dotenv import load_dotenv
 from openai import OpenAI
-from search import search_law
+from daleel.search import search_law
 import json
 
 load_dotenv()

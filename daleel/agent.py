@@ -7,7 +7,7 @@ import re
 from dotenv import load_dotenv
 from langgraph.graph import START, END, StateGraph
 from openai import BadRequestError, OpenAI
-from search import search_law
+from daleel.search import search_law
 from langgraph.checkpoint.memory import InMemorySaver
 
 load_dotenv()

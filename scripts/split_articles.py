@@ -4,7 +4,7 @@ import json
 import re
 from pathlib import Path
 
-DATA = Path(__file__).parent / "data"
+DATA = Path(__file__).parent.parent / "data"
 SOURCES = {
     "contracts.html": "https://www.hrsd.gov.sa/en/node/5576001",
     "hours_leave.html": "https://www.hrsd.gov.sa/en/node/5576008",

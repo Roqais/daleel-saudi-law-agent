@@ -1,4 +1,4 @@
-from graph_agent import check_sources
+from daleel.agent import check_sources
 
 
 def run_check(answer):
@@ -27,4 +27,4 @@ def test_answer_without_article_is_blocked():
     assert result["messages"][0]["content"] == "I couldn't find that."
 
 def test_wrong_fact_passes():
-    assert run_check("Article 119 gives you 40 days.") == {}
+    assert run_check("Article 109 gives you 40 days.") == {}
