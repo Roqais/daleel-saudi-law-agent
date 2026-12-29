@@ -7,6 +7,7 @@ from dotenv import load_dotenv
 from langgraph.graph import START, END, StateGraph
 from openai import BadRequestError, OpenAI
 from search import search_law
+from langgraph.checkpoint.memory import InMemorySaver
 
 load_dotenv()
 
@@ -43,7 +44,9 @@ class State(TypedDict):
 def ask_ai(state):
     try:
         response = client.chat.completions.create(
-            model=MODEL, messages=state["messages"], tools=tools
+            model=MODEL,
+            messages=[{"role": "system", "content": SYSTEM}] + state["messages"],
+            tools=tools,
         )
     except BadRequestError as error:
         print("GOOGLE SAYS:", error.response.text)
@@ -87,15 +90,16 @@ graph.add_conditional_edges("ask_ai", next_step)
 graph.add_edge("run_search", "ask_ai")
 graph.add_edge("give_up", END)
 
-app = graph.compile()
+app = graph.compile(checkpointer=InMemorySaver())
 
 if __name__ == "__main__":
-    question = input("Ask: ")
-    result = app.invoke({
-        "messages": [
-            {"role": "system", "content": SYSTEM},
-            {"role": "user", "content": question},
-        ],
-        "steps": 0,
-    })
-    print("\nANSWER:", result["messages"][-1]["content"])
+    config = {"configurable": {"thread_id": "chat-1"}}
+    while True:
+        question = input("\nAsk (or type exit): ")
+        if question == "exit":
+            break
+        result = app.invoke(
+            {"messages": [{"role": "user", "content": question}], "steps": 0},
+            config,
+        )
+        print("\nANSWER:", result["messages"][-1]["content"])   
