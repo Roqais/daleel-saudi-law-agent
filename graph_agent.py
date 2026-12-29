@@ -2,6 +2,7 @@ import json
 import operator
 import os
 from typing import Annotated, TypedDict
+import re
 
 from dotenv import load_dotenv
 from langgraph.graph import START, END, StateGraph
@@ -72,9 +73,30 @@ def give_up(state):
     return {"messages": [{"role": "assistant", "content": "I couldn't find that."}]}
 
 
+def get_article_numbers(text):
+    text = text.lower().replace("*", "")
+    numbers = re.findall(r"article \(?(\d+)", text)
+    for group in re.findall(r"articles ([\d ,and]+)", text):
+        numbers += re.findall(r"\d+", group)
+    return set(numbers)
+
+
+def check_sources(state):
+    found = set()
+    for message in state["messages"]:
+        if message["role"] == "tool":
+            found.update(re.findall(r"^Article (\d+)", message["content"], re.M))
+
+    claimed = get_article_numbers(state["messages"][-1]["content"])
+    print("Claimed:", claimed, "Fake:", claimed - found)
+
+    if claimed and claimed <= found:
+        return {}
+    return {"messages": [{"role": "assistant", "content": "I couldn't find that."}]}
+
 def next_step(state):
     if not state["messages"][-1].get("tool_calls"):
-        return END
+        return "check_sources"
     if state["steps"] >= MAX_STEPS:
         return "give_up"
     return "run_search"
@@ -84,10 +106,12 @@ graph = StateGraph(State)
 graph.add_node("ask_ai", ask_ai)
 graph.add_node("run_search", run_search)
 graph.add_node("give_up", give_up)
+graph.add_node("check_sources", check_sources)
 
 graph.add_edge(START, "ask_ai")
 graph.add_conditional_edges("ask_ai", next_step)
 graph.add_edge("run_search", "ask_ai")
+graph.add_edge("check_sources", END)
 graph.add_edge("give_up", END)
 
 app = graph.compile(checkpointer=InMemorySaver())
