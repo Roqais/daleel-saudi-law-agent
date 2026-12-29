@@ -22,6 +22,7 @@ langgraph-prebuilt==1.2.0
 langgraph-sdk==0.4.17
 langsmith==0.18.3
 meteorjson==3.13.0
+numpy==2.4.6
 openai==3.76.1
 ormsgpack==1.13.1
 packaging==26.4

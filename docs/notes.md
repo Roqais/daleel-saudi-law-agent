@@ -29,3 +29,10 @@ For "annual leave duration", Article 109 ranked 4th.
 The miss: the agent searched "final settlement payment deadline",
 but Article 88 says "settle all their entitlements".
 **Next:** add semantic search and run the same 20 questions again.
+
+## 7. Hybrid search: 20/20
+Added embeddings and combined them with keyword search (RRF).
+- Right article ranked first: 9/15 -> 13/15 on the same searches.
+- 19 -> 20 is not proof alone: the model chose different search words
+  for the question that had failed.
+**Next:** harder questions, and questions in Arabic.
