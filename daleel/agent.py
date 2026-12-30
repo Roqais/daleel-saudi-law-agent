@@ -69,9 +69,17 @@ def run_search(state):
         })
     return {"messages": new_messages}
 
-def give_up(state):
-    return {"messages": [{"role": "assistant", "content": "I couldn't find that."}]}
+def not_found(state):
+    questions = [m["content"] for m in state["messages"] if m["role"] == "user"]
+    if re.search(r"[\u0600-\u06FF]", questions[-1]):
+        text = "لم أجد ذلك في مواد النظام المتاحة لدي."
+    else:
+        text = "I couldn't find that."
+    return {"messages": [{"role": "assistant", "content": text}]}
 
+
+def give_up(state):
+    return not_found(state)
 
 def get_article_numbers(text):
     text = text.lower().replace("*", "")
@@ -92,7 +100,8 @@ def check_sources(state):
 
     if claimed and claimed <= found:
         return {}
-    return {"messages": [{"role": "assistant", "content": "I couldn't find that."}]}
+    return not_found(state)
+
 
 def next_step(state):
     if not state["messages"][-1].get("tool_calls"):
