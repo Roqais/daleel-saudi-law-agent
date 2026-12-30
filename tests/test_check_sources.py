@@ -31,3 +31,6 @@ def test_wrong_fact_passes():
 
 def test_arabic_article_passes():
     assert run_check("مادة 109 gives you 21 days.") == {}
+
+def test_arabic_digits_pass():
+    assert run_check("المادة ١٠٩ تمنحك ٢١ يومًا.") == {}

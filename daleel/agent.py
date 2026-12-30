@@ -78,7 +78,7 @@ def get_article_numbers(text):
     numbers = re.findall(r"(?:article|مادة) \(?(\d+)", text)
     for group in re.findall(r"articles ([\d ,and]+)", text):
         numbers += re.findall(r"\d+", group)
-    return set(numbers)
+    return {str(int(number)) for number in numbers}
 
 
 def check_sources(state):
