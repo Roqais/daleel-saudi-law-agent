@@ -59,10 +59,10 @@ It's a small set and one run each, so take the first row lightly. The second row
 
 - Covers contracts, wages, working hours and leave (Articles 50 to 118), not the full law.
 - The source check catches invented articles, not a real article that has been misread.
-- English only for now.
+- You can ask in Arabic or English, but the articles are in English and the evaluation      doesn't cover Arabic yet.
 - Questions go to Google's API, so leave out personal details.
 
-Arabic, an MCP server and a live demo are next. [docs/notes.md](docs/notes.md) has the problems I ran into along the way.
+An MCP server and a live demo are next. [docs/notes.md](docs/notes.md) has the problems I ran into along the way.
 
 The law text is from the Ministry of Human Resources and Social Development ([contracts](https://www.hrsd.gov.sa/en/node/5576001), [wages, hours and leave](https://www.hrsd.gov.sa/en/node/5576008)), downloaded December 2026. This isn't legal advice.
 
