@@ -28,3 +28,6 @@ def test_answer_without_article_is_blocked():
 
 def test_wrong_fact_passes():
     assert run_check("Article 109 gives you 40 days.") == {}
+
+def test_arabic_article_passes():
+    assert run_check("مادة 109 gives you 21 days.") == {}

@@ -75,7 +75,7 @@ def give_up(state):
 
 def get_article_numbers(text):
     text = text.lower().replace("*", "")
-    numbers = re.findall(r"article \(?(\d+)", text)
+    numbers = re.findall(r"(?:article|مادة) \(?(\d+)", text)
     for group in re.findall(r"articles ([\d ,and]+)", text):
         numbers += re.findall(r"\d+", group)
     return set(numbers)
