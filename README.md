@@ -1,5 +1,7 @@
 # Daleel (دليل)
 
+**[Try the live demo](https://daleel-saudi-law-agent.vercel.app)** (the first answer can take about a minute while the free server wakes up)
+
 An AI agent for Saudi labour law. Ask a question in plain English and it searches the official text, answers from what it finds, and tells you which article it used. If the answer isn't there, it says so.
 
 I built it after a chatbot gave me an outdated labour rule with a real article number next to it. It looked right, and I only caught it because I had the current law open. Daleel only answers from the text it has, and checks its own sources before replying.
@@ -66,7 +68,7 @@ It's a small set and one run each, so take the first row lightly. The second row
 - You can ask in Arabic or English, but the articles are in English and the evaluation      doesn't cover Arabic yet.
 - Questions go to Google's API, so leave out personal details.
 
-A live demo is next. [docs/notes.md](docs/notes.md) has the problems I ran into along the way.
+[docs/notes.md](docs/notes.md) has the problems I ran into along the way.
 
 The law text is from the Ministry of Human Resources and Social Development ([contracts](https://www.hrsd.gov.sa/en/node/5576001), [wages, hours and leave](https://www.hrsd.gov.sa/en/node/5576008)), downloaded December 2026. This isn't legal advice.
 
