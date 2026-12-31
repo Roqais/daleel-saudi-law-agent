@@ -34,3 +34,6 @@ def test_arabic_article_passes():
 
 def test_arabic_digits_pass():
     assert run_check("المادة ١٠٩ تمنحك ٢١ يومًا.") == {}
+
+def test_arabic_words_and_digits_pass():
+    assert run_check("وفقاً للمادة التاسعة بعد المائة (109)، لك 21 يوماً.") == {}

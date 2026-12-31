@@ -83,7 +83,7 @@ def give_up(state):
 
 def get_article_numbers(text):
     text = text.lower().replace("*", "")
-    numbers = re.findall(r"(?:article|مادة) \(?(\d+)", text)
+    numbers = re.findall(r"(?:article|مادة) (?:(?:و?ال\S+|بعد) )*\(?(\d+)", text)
     for group in re.findall(r"articles ([\d ,and]+)", text):
         numbers += re.findall(r"\d+", group)
     return {str(int(number)) for number in numbers}
@@ -100,6 +100,7 @@ def check_sources(state):
 
     if claimed and claimed <= found:
         return {}
+    print("BLOCKED:", state["messages"][-1]["content"])
     return not_found(state)
 
 
