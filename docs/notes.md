@@ -36,3 +36,8 @@ Added embeddings and combined them with keyword search (RRF).
 - 19 -> 20 is not proof alone: the model chose different search words
   for the question that had failed.
 **Next:** harder questions, and questions in Arabic.
+
+## 8. Vague questions
+"And before that?" in a new chat: it asked for clarification,
+but still added a guess with real articles, which passes the source check.
+**Idea:** when the question is unclear, only ask, don't guess.
