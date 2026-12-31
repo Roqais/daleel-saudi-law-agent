@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "daleel": {
+            "command": "python",
+            "args": ["-m", "daleel.mcp_server"]
+        }
+    }
+}

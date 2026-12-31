@@ -44,6 +44,10 @@ python -m pytest         # tests
 python -m evals.run      # evaluation
 ```
 
+## Use it from Claude
+
+The search is also an MCP server, so other AI apps can use it. With the virtual environment active, open Claude Code in this folder and approve the `daleel` server. The app writes the answer itself, so the source check doesn't apply there.
+
 ## Evaluation
 
 There are 20 test questions. 15 have an answer in the text and 5 don't, and for those it has to refuse.
@@ -62,7 +66,7 @@ It's a small set and one run each, so take the first row lightly. The second row
 - You can ask in Arabic or English, but the articles are in English and the evaluation      doesn't cover Arabic yet.
 - Questions go to Google's API, so leave out personal details.
 
-An MCP server and a live demo are next. [docs/notes.md](docs/notes.md) has the problems I ran into along the way.
+A live demo is next. [docs/notes.md](docs/notes.md) has the problems I ran into along the way.
 
 The law text is from the Ministry of Human Resources and Social Development ([contracts](https://www.hrsd.gov.sa/en/node/5576001), [wages, hours and leave](https://www.hrsd.gov.sa/en/node/5576008)), downloaded December 2026. This isn't legal advice.
 
